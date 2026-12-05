@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>牛群検定マスター道場</title>
+<style>
+:root{--g:#2e7d32;--gd:#1b5e20;--o:#ef6c00;--bg:#f4f7f1;--ink:#1f2a1f;--ng:#c62828}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+header{background:var(--g);color:#fff;padding:.5em 1em;display:flex;align-items:center;gap:.8em;position:sticky;top:0;z-index:5}
+header h1{font-size:1.05rem;margin:0;flex:1}header button{background:#fff;color:var(--gd);border:0;border-radius:99px;padding:.3em 1em;font-weight:700;font-size:.9rem;cursor:pointer}
+header .inf{font-size:.9rem;font-weight:700;background:rgba(255,255,255,.2);border-radius:99px;padding:.1em .8em;white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:1em}
+h2{font-size:1.15rem;border-left:6px solid var(--g);padding-left:.5em;margin:1.2em 0 .5em}
+.lead{background:#fff;border-radius:12px;padding:.8em 1em;border:1px solid #cfd8c8}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.lv{display:flex;flex-direction:column;gap:.1em;text-align:left;background:#fff;border:3px solid var(--g);border-radius:12px;padding:.6em .8em;cursor:pointer;font:inherit;color:inherit;min-height:92px}
+.lv b{font-size:1.05rem;color:var(--gd)}.lv small{font-size:.82rem;color:#455}.lv .st{margin-top:auto;font-size:.85rem;font-weight:700;color:var(--o)}
+.lv.clear{background:#e8f5e9}.lv.lock{opacity:.5}
+.big{display:flex;gap:10px;flex-wrap:wrap;margin-top:.6em}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.7em 1.2em;cursor:pointer;background:var(--g);color:#fff;min-height:48px}
+.btn.o{background:var(--o)}.btn.sub{background:#fff;color:var(--gd);border:2px solid var(--g)}.btn:disabled{opacity:.4}
+.q{background:#fff;border-radius:12px;padding:.8em 1em;border:1px solid #cfd8c8;font-size:1.05rem;font-weight:700}
+.opts{display:grid;gap:8px;margin-top:.8em}
+.opt{font:inherit;text-align:left;background:#fff;border:3px solid #9bb39b;border-radius:12px;padding:.6em .9em;cursor:pointer;min-height:48px}
+.opt:disabled{color:inherit;opacity:1;cursor:default}
+.opt.ok{border-color:var(--g);background:#e8f5e9;font-weight:700}.opt.ng{border-color:var(--ng);background:#ffebee}
+.sheetw{overflow-x:auto;margin-top:.8em;background:#fff;border-radius:8px;border:1px solid #9e9e9e}
+table.sheet{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet caption{caption-side:top;text-align:left;font-weight:700;padding:.3em .6em;font-size:.85rem;background:#eceff1}
+.sheet th{background:#dfe7dc;font-size:.78rem;line-height:1.3;padding:.3em .4em;border:1px solid #9e9e9e}
+.sheet td{padding:.35em .5em;border:1px solid #cfd8dc;text-align:right}.sheet td.cd{text-align:center;font-weight:700;background:#f7f7f2}
+.sheet tr.line td{border-top:4px solid #111}
+.sheet .mk{color:var(--ng);margin-left:.15em}.sheet .by{color:#fff;background:#6a1b9a;border-radius:4px;padding:0 .3em;margin-left:.3em;font-size:.8em}
+.sheet .thin{font-weight:400;font-size:.82em;color:#555}
+.pick .sheet tr.row{cursor:pointer}.pick .sheet tr.row:hover td{background:#fffde7}
+.sheet tr.sel td{background:#ffe082!important}.sheet tr.right td{background:#c8e6c9!important}.sheet tr.wrong td{background:#ffcdd2!important}
+.legend{font-size:.8rem;color:#555;margin-top:.2em}
+.fb{margin-top:.8em;border-radius:12px;padding:.8em 1em;border:3px solid var(--g);background:#e8f5e9}
+.fb.ng{border-color:var(--ng);background:#fff5f5}.fb h3{margin:0 0 .2em;font-size:1.1rem}
+.kimo{margin-top:.6em;background:#fffde7;border:2px dashed #f9a825;border-radius:10px;padding:.6em .8em}
+.kimo b.t{display:block;color:#e65100}.kimo a{font-size:.8rem}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:.8em;align-items:center}
+.hearts{font-size:1.2rem;letter-spacing:.1em}
+.note{background:#fff;border:1px solid #cfd8c8;border-radius:12px;padding:.7em .9em;margin-bottom:8px}
+.note .n{float:right;font-weight:700;color:var(--ng)}.note.done .n{color:var(--g)}
+.res{text-align:center;background:#fff;border-radius:16px;padding:1.2em;border:3px solid var(--g)}.res .sc{font-size:2.2rem;font-weight:900;color:var(--gd)}
+footer{font-size:.8rem;color:#555;max-width:980px;margin:0 auto;padding:1em}
+</style></head>
+<body>
+<header><h1 id="ttl">🐄 牛群検定マスター道場</h1><span class="inf" id="inf" hidden></span><button id="home" hidden>◀ もどる</button></header>
+<main id="app"></main>
+<footer>成績表は学習用に自動生成した架空のデータです（実際の様式を簡略化）。判定の目安は家畜改良事業団の解説記事などの公開資料によります。実際の経営判断は、検定組合・獣医師・指導機関に相談してください。</footer>
+<script src="questions.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s), app = $("#app");
+const LVN = ["", "成績表の基本", "体細胞数の記号", "体細胞数の推移", "乳量の変化", "繁殖ステージ", "乳脂率", "乳蛋白質率", "P/F比とMUN", "牛群の繁殖成績", "総合診断"];
+const LVD = ["", "並び順・太線・見る順番", "△▲と283千個", "新規・慢性・改善", "▽▼と「病」マーク", "授精月日と分娩予定日", "粗飼料の食い込み", "エネルギーの過不足", "飼料バランスを読む", "分娩間隔・搾乳日数", "10の力を組み合わせる"];
+const NQ = 6, PASS = 5;
+const RANK = [[0, "入門"], [3, "10級"], [6, "8級"], [10, "5級"], [15, "3級"], [20, "1級"], [26, "初段"], [33, "二段"], [41, "三段"], [50, "師範代"], [65, "牛群検定マスター"]];
+const rankOf = n => RANK.filter(r => n >= r[0]).pop()[1];
+let S; try { S = JSON.parse(localStorage.getItem("gyugun_v1")) || {}; } catch (e) { S = {}; }
+S.clear = S.clear || {}; S.miss = S.miss || {}; S.best = S.best || 0;
+const save = () => { try { localStorage.setItem("gyugun_v1", JSON.stringify(S)); } catch (e) {} };
+let ctx = null;       // いまの プレイ：{mode, lv, i, ok, qs, lives, key}
+const head = (t, inf) => { $("#ttl").textContent = t; $("#inf").hidden = !inf; $("#inf").textContent = inf || ""; $("#home").hidden = !ctx && t.startsWith("🐄"); };
+$("#home").onclick = () => { ctx = null; home(); };
+const weak = () => Object.keys(S.miss).filter(k => KEYS[k] && S.miss[k].n > 0 && (S.miss[k].st || 0) < 2);
+
+function home() {
+  ctx = null; head("🐄 牛群検定マスター道場"); $("#home").hidden = true;
+  const w = weak().length;
+  app.innerHTML = `<div class="lead">毎月届く<b>牛群検定成績表</b>の読み方を、問題を解きながら身につける道場です。成績表は毎回ちがう数値で出るので、暗記ではなく「読み方」が試されます。</div>
+    <h2>レベル別けいこ（各${NQ}問・${PASS}問正解で合格）</h2><div class="grid" id="lvs"></div>
+    <h2>道場モード</h2><div class="lead">全レベルから一問一答で連続出題。<b>3回まちがえたら終了</b>。連続正解数で段位が決まります。　最高記録：<b>${S.best}問（${rankOf(S.best)}）</b>
+      <div class="big"><button class="btn o" id="dojo">⛩ 道場に入る</button></div></div>
+    <h2>復習ノート</h2><div class="lead">まちがえた問題の「肝（ポイント）」がたまります。${w ? `いま克服していない肝：<b>${w}こ</b>` : "いまは苦手な肝はありません。"}
+      <div class="big"><button class="btn" id="note">📒 復習ノートを見る</button><button class="btn sub" id="wk" ${w ? "" : "disabled"}>苦手だけ出題</button><button class="btn sub" id="src">出典・参考資料</button></div></div>`;
+  const g = $("#lvs");
+  for (let l = 1; l <= 10; l++) {
+    const c = S.clear[l], b = document.createElement("button");
+    b.className = "lv" + (c >= PASS ? " clear" : ""); b.dataset.lv = l;
+    b.innerHTML = `<b>Lv.${l}　${LVN[l]}</b><small>${LVD[l]}</small><span class="st">${c == null ? "未挑戦" : c >= PASS ? `合格 ✔（最高 ${c}/${NQ}）` : `最高 ${c}/${NQ}`}</span>`;
+    b.onclick = () => startLevel(l); g.append(b);
+  }
+  $("#dojo").onclick = startDojo; $("#note").onclick = notebook; $("#src").onclick = sources;
+  $("#wk").onclick = () => startKeys(weak(), "苦手の復習");
+  window.scrollTo(0, 0);
+}
+/* 出題リストを つくる（同じ型が つづかないように） */
+function makeSet(pool, n) {
+  const out = []; let bag = [];
+  while (out.length < n) { if (!bag.length) bag = R.sh(pool); const g = bag.pop(); if (out.length && out[out.length - 1].g === g && pool.length > 1) continue; out.push({ g, q: g.fn() }); }
+  return out.map(x => x.q);
+}
+function startLevel(l) { ctx = { mode: "lv", lv: l, i: 0, ok: 0, qs: makeSet(GEN.filter(g => g.lv === l), NQ) }; ask(); }
+function startDojo() { ctx = { mode: "dojo", i: 0, ok: 0, lives: 3, streak: 0, maxLv: 2 }; nextDojo(); }
+function nextDojo() {
+  // だんだん むずかしく：正解が ふえると 上の レベルまで まざる
+  ctx.maxLv = Math.min(10, 2 + Math.floor(ctx.ok / 2));
+  const pool = GEN.filter(g => g.lv <= ctx.maxLv && g !== ctx.last); const g = R.p(pool); ctx.last = g; ctx.cur = g.fn(); ask();
+}
+function startKeys(keys, title) {
+  const qs = []; let guard = 0;
+  while (qs.length < Math.min(8, Math.max(4, keys.length * 2)) && guard++ < 400) { const g = R.p(GEN); const q = g.fn(); if (keys.includes(q.key)) qs.push(q); }
+  if (!qs.length) return home();
+  ctx = { mode: "key", title, i: 0, ok: 0, qs }; ask();
+}
+const curQ = () => ctx.mode === "dojo" ? ctx.cur : ctx.qs[ctx.i];
+function ask() {
+  const q = curQ(), isP = q.type === "p";
+  if (ctx.mode === "dojo") head("⛩ 道場モード", `${ctx.ok}問正解（${rankOf(ctx.ok)}）　${"❤".repeat(ctx.lives)}${"♡".repeat(3 - ctx.lives)}`);
+  else head(ctx.mode === "lv" ? `Lv.${ctx.lv}　${LVN[ctx.lv]}` : ctx.title, `${ctx.i + 1} / ${ctx.qs.length}問`);
+  $("#home").hidden = false;
+  app.innerHTML = `<div class="q">Q. ${q.q}</div><div class="${isP ? "pick" : ""}" id="sh">${q.sheet}</div>
+    ${isP ? `<div class="row2"><button class="btn o" id="go" disabled>これで答える</button><span id="cnt">表の行をタッチして選ぶ（もう一度タッチで取り消し）</span></div>` : `<div class="opts"></div>`}<div id="fb"></div>`;
+  if (isP) {
+    const sel = new Set();
+    app.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => { if (ctx.done) return; const c = tr.dataset.code; sel.has(c) ? sel.delete(c) : sel.add(c); tr.classList.toggle("sel", sel.has(c)); $("#go").disabled = !sel.size; $("#cnt").textContent = sel.size ? `${sel.size}頭を選択中` : "表の行をタッチして選ぶ"; });
+    $("#go").onclick = () => { if (ctx.done) return; const ok = sel.size === q.rows.length && q.rows.every(r => sel.has(r));
+      app.querySelectorAll("tr.row").forEach(tr => { const c = tr.dataset.code; tr.classList.remove("sel"); if (q.rows.includes(c)) tr.classList.add("right"); else if (sel.has(c)) tr.classList.add("wrong"); });
+      $("#go").disabled = true; answer(ok); };
+  } else {
+    const box = app.querySelector(".opts");
+    q.opts.forEach((o, i) => { const b = document.createElement("button"); b.className = "opt"; b.innerHTML = o; b.onclick = () => { if (ctx.done) return;
+      box.querySelectorAll(".opt").forEach((x, j) => { if (j === q.ans) x.classList.add("ok"); else if (j === i) x.classList.add("ng"); x.disabled = true; }); answer(i === q.ans); }; box.append(b); });
+  }
+  ctx.done = false; window.scrollTo(0, 0);
+}
+function kimoHTML(k) { const K = KEYS[k], s = SRC[K.s]; return `<div class="kimo"><b class="t">📌 肝：${K.t}</b>${K.b}<br><a href="${s[1]}" target="_blank" rel="noopener">出典：${s[0]}</a></div>`; }
+function answer(ok) {
+  const q = curQ(); ctx.done = true;
+  const m = S.miss[q.key] = S.miss[q.key] || { n: 0, st: 0 };
+  if (ok) { ctx.ok++; m.st = (m.st || 0) + 1; } else { m.n++; m.st = 0; if (ctx.mode === "dojo") ctx.lives--; }
+  save();
+  const last = ctx.mode === "dojo" ? ctx.lives <= 0 : ctx.i + 1 >= ctx.qs.length;
+  $("#fb").innerHTML = `<div class="fb${ok ? "" : " ng"}"><h3>${ok ? "⭕ 正解！" : "❌ ざんねん"}</h3>${q.ex}${ok ? "" : kimoHTML(q.key)}
+    <div class="row2"><button class="btn" id="nx">${last ? "結果を見る ▶" : "つぎの問題 ▶"}</button>${ok ? `<button class="btn sub" id="km">肝を確認</button>` : ""}</div></div>`;
+  if (ctx.mode === "dojo") head("⛩ 道場モード", `${ctx.ok}問正解（${rankOf(ctx.ok)}）　${"❤".repeat(ctx.lives)}${"♡".repeat(3 - ctx.lives)}`);
+  $("#nx").onclick = () => { if (last) return result(); if (ctx.mode === "dojo") nextDojo(); else { ctx.i++; ask(); } };
+  const km = $("#km"); if (km) km.onclick = () => { km.outerHTML = kimoHTML(q.key); };
+  $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function result() {
+  const c = ctx; let html;
+  if (c.mode === "dojo") { const rec = c.ok > S.best; if (rec) { S.best = c.ok; save(); }
+    html = `<div class="res"><div>道場モード 終了</div><div class="sc">${c.ok}問正解</div><div>段位：<b>${rankOf(c.ok)}</b>${rec ? "　🎉 最高記録！" : `（最高 ${S.best}問）`}</div></div>`; }
+  else if (c.mode === "lv") { const pass = c.ok >= PASS; if (S.clear[c.lv] == null || c.ok > S.clear[c.lv]) { S.clear[c.lv] = c.ok; save(); }
+    html = `<div class="res"><div>Lv.${c.lv}　${LVN[c.lv]}</div><div class="sc">${c.ok} / ${c.qs.length}</div><div>${pass ? "✔ 合格！" + (c.lv < 10 ? "　つぎのレベルへ進めます" : "　全レベル制覇まであと一歩。道場モードへ！") : `合格は${PASS}問正解から。肝を復習してもう一度`}</div></div>`; }
+  else html = `<div class="res"><div>${c.title}</div><div class="sc">${c.ok} / ${c.qs.length}</div></div>`;
+  const w = weak();
+  html += `<div class="row2">${c.mode === "lv" ? `<button class="btn" id="re">もう一度</button>${c.ok >= PASS && c.lv < 10 ? `<button class="btn o" id="nxl">Lv.${c.lv + 1}へ ▶</button>` : ""}` : ""}${c.mode === "dojo" ? `<button class="btn o" id="re">もう一度 道場へ</button>` : ""}
+    <button class="btn sub" id="wk2" ${w.length ? "" : "disabled"}>苦手だけ出題（${w.length}）</button><button class="btn sub" id="nt2">📒 復習ノート</button><button class="btn sub" id="hm2">トップへ</button></div>`;
+  ctx = null; head("結果"); $("#home").hidden = false; app.innerHTML = html;
+  const re = $("#re"); if (re) re.onclick = () => c.mode === "dojo" ? startDojo() : startLevel(c.lv);
+  const nxl = $("#nxl"); if (nxl) nxl.onclick = () => startLevel(c.lv + 1);
+  $("#wk2").onclick = () => startKeys(weak(), "苦手の復習"); $("#nt2").onclick = notebook; $("#hm2").onclick = home; window.scrollTo(0, 0);
+}
+function notebook() {
+  ctx = null; head("📒 復習ノート"); $("#home").hidden = false;
+  const ks = Object.keys(KEYS).filter(k => S.miss[k] && S.miss[k].n > 0).sort((a, b) => (S.miss[a].st >= 2) - (S.miss[b].st >= 2) || S.miss[b].n - S.miss[a].n);
+  let html = `<div class="lead">まちがえた問題の肝です。同じ肝の問題に<b>2回続けて正解</b>すると「克服」になります。</div>`;
+  if (!ks.length) html += `<p>まだ記録がありません。問題を解くと、まちがえた肝がここにたまります。</p>`;
+  for (const k of ks) { const m = S.miss[k], done = m.st >= 2, K = KEYS[k], s = SRC[K.s];
+    html += `<div class="note${done ? " done" : ""}"><span class="n">${done ? "✔ 克服" : `まちがい ${m.n}回`}</span><b>📌 ${K.t}</b><br>${K.b}<br><a href="${s[1]}" target="_blank" rel="noopener" style="font-size:.8rem">出典：${s[0]}</a>
+      <div class="row2"><button class="btn sub" data-k="${k}">この肝の問題を解く</button></div></div>`; }
+  html += `<h2>すべての肝（${Object.keys(KEYS).length}こ）</h2>` + Object.keys(KEYS).filter(k => !ks.includes(k)).map(k => `<div class="note"><b>📌 ${KEYS[k].t}</b><br>${KEYS[k].b}<div class="row2"><button class="btn sub" data-k="${k}">この肝の問題を解く</button></div></div>`).join("");
+  html += `<div class="row2"><button class="btn sub" id="rst">記録をすべて消す</button></div>`;
+  app.innerHTML = html;
+  app.querySelectorAll("button[data-k]").forEach(b => b.onclick = () => startKeys([b.dataset.k], "肝の練習：" + KEYS[b.dataset.k].t));
+  $("#rst").onclick = () => { if (confirm("合格の記録・復習ノート・道場の最高記録をすべて消します。よろしいですか？")) { S = { clear: {}, miss: {}, best: 0 }; save(); home(); } };
+  window.scrollTo(0, 0);
+}
+function sources() {
+  ctx = null; head("出典・参考資料"); $("#home").hidden = false;
+  app.innerHTML = `<div class="lead">問題の判定基準は、以下の公開資料にもとづきます。成績表の様式は地域や時期で異なります（本教材は家畜改良事業団の様式Aを簡略化）。</div><ul>` +
+    Object.values(SRC).map(s => `<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join("") + `</ul>`;
+}
+window.__t = { get ctx() { return ctx; }, curQ, S: () => S };
+home();
+</script></body></html>
